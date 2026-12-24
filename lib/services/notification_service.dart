@@ -572,11 +572,6 @@ class NotificationService {
   // ---------------------------------------------------------------------------
   int _timeToMinutes(TimeOfDay time) => time.hour * 60 + time.minute;
 
-  TimeOfDay _minutesToTime(int totalMinutes) {
-    int normalized = totalMinutes % 1440;
-    return TimeOfDay(hour: normalized ~/ 60, minute: normalized % 60);
-  }
-
   TimeOfDay _parseTime(String timeStr) {
     final parts = timeStr.split(":");
     return TimeOfDay(hour: int.parse(parts[0]), minute: int.parse(parts[1]));
